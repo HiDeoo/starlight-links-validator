@@ -21,7 +21,7 @@ test('does not build with invalid links', async () => {
 
   expect(status).toBe('error')
 
-  expectValidationErrorCount(output, 100, 8)
+  expectValidationErrorCount(output, 106, 8)
 
   expectValidationErrors(output, 'frontmatter.md', [
     ['/unknown-action/', ValidationErrorType.InvalidLink, 6],
@@ -92,6 +92,12 @@ test('does not build with invalid links', async () => {
     ['/customlink/#links', ValidationErrorType.InvalidLink, 69],
     ['#customlink', ValidationErrorType.InvalidHash, 70],
     ['/customlink/?query=string', ValidationErrorType.InvalidLink, 71],
+    ['/unknown-inline/', ValidationErrorType.InvalidLink, 75],
+    ['#unknown-inline', ValidationErrorType.InvalidHash, 77],
+    ['#unknown-inline-code', ValidationErrorType.InvalidHash, 79],
+    ['/linkbutton-inline/', ValidationErrorType.InvalidLink, 81],
+    ['/customlink-inline/', ValidationErrorType.InvalidLink, 83],
+    ['/unknown-inline-block/', ValidationErrorType.InvalidLink, 86],
   ])
 
   expectValidationErrors(output, 'guides/Namespace.Test.md', [

@@ -69,3 +69,19 @@ import CustomLink from '../../../components/CustomLink.astro'
 <CustomLink link="/customlink/#links">CustomLink: unknown page and hash</CustomLink>
 <CustomLink link="#customlink">CustomLink: unknown hash</CustomLink>
 <CustomLink link="/customlink/?query=string">CustomLink: unknown page with query string</CustomLink>
+
+## Inline links
+
+Inline <a href="/unknown-inline/">HTML link to unknown page</a> in a paragraph.
+
+Inline <a href="#unknown-inline">HTML link to invalid hash</a> in a paragraph.
+
+Inline <code><a href="#unknown-inline-code">HTML link nested in inline code</a></code> in a paragraph.
+
+Inline <LinkButton href="/linkbutton-inline/">LinkButton: unknown page</LinkButton> in a paragraph.
+
+Inline <CustomLink link="/customlink-inline/">CustomLink: unknown page</CustomLink> in a paragraph.
+
+<div>
+  Inline <a href="/unknown-inline-block/">HTML link to unknown page</a> in a paragraph in a block.
+</div>

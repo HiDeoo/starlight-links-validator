@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url'
 
 import type { SatteriAstroData } from '@astrojs/markdown-satteri'
-import { defineHastPlugin, type HastPluginEntry } from 'satteri'
+import { defineHastPlugin, type HastPluginEntry, type MdxJsxFlowElementHast, type MdxJsxTextElementHast } from 'satteri'
 
 import type { ValidationConfig } from './config'
 import { getLinkToValidate, type Link } from './link'
@@ -25,6 +25,27 @@ export function createSatteriStarlightLinksValidator(config: ValidationConfig): 
     if (!fileURL) return
 
     let validationContext: ValidationContext = shouldNotValidateContext
+
+    function visitMdxJsxElement(node: MdxJsxFlowElementHast | MdxJsxTextElementHast) {
+      visitNode({ config, validationContext }, ({ headings, links }) => {
+        for (const attribute of node.attributes) {
+          if (isStringAttribute(attribute, 'id')) headings.push(attribute.value)
+        }
+
+        if (!node.name) return
+
+        const componentProp = linkComponents[node.name]
+
+        if (!componentProp && node.name !== 'a') return
+
+        for (const attribute of node.attributes) {
+          if (!isStringAttribute(attribute, componentProp ?? 'href')) continue
+
+          const link = getLinkToValidate(attribute.value, getNodeReference(node), config)
+          if (link) links.push(link)
+        }
+      })
+    }
 
     return defineHastPlugin({
       name: 'starlight-links-validator',
@@ -53,39 +74,8 @@ export function createSatteriStarlightLinksValidator(config: ValidationConfig): 
           })
         },
       },
-      mdxJsxFlowElement: {
-        filter: [],
-        visit(node) {
-          visitNode({ config, validationContext }, ({ headings, links }) => {
-            for (const attribute of node.attributes) {
-              if (isStringAttribute(attribute, 'id')) headings.push(attribute.value)
-            }
-
-            if (!node.name) return
-
-            const componentProp = linkComponents[node.name]
-
-            if (!componentProp && node.name !== 'a') return
-
-            for (const attribute of node.attributes) {
-              if (!isStringAttribute(attribute, componentProp ?? 'href')) continue
-
-              const link = getLinkToValidate(attribute.value, getNodeReference(node), config)
-              if (link) links.push(link)
-            }
-          })
-        },
-      },
-      mdxJsxTextElement: {
-        filter: [],
-        visit(node) {
-          visitNode({ config, validationContext }, ({ headings }) => {
-            for (const attribute of node.attributes) {
-              if (isStringAttribute(attribute, 'id')) headings.push(attribute.value)
-            }
-          })
-        },
-      },
+      mdxJsxFlowElement: { filter: [], visit: visitMdxJsxElement },
+      mdxJsxTextElement: { filter: [], visit: visitMdxJsxElement },
       raw(node) {
         visitNode({ config, validationContext }, ({ headings, links }) => {
           const headingsAndLinks = extractRawHeadingsAndLinks(node, config)

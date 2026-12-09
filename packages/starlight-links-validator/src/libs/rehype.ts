@@ -60,7 +60,8 @@ export const rehypeStarlightLinksValidator: Plugin<[ValidationConfig], Root> = f
 
           break
         }
-        case 'mdxJsxFlowElement': {
+        case 'mdxJsxFlowElement':
+        case 'mdxJsxTextElement': {
           for (const attribute of node.attributes) {
             if (isStringAttribute(attribute, 'id')) fileHeadings.push(attribute.value)
           }
@@ -76,13 +77,6 @@ export const rehypeStarlightLinksValidator: Plugin<[ValidationConfig], Root> = f
 
             const link = getLinkToValidate(attribute.value, getNodeReference(node), config)
             if (link) fileLinks.push(link)
-          }
-
-          break
-        }
-        case 'mdxJsxTextElement': {
-          for (const attribute of node.attributes) {
-            if (isStringAttribute(attribute, 'id')) fileHeadings.push(attribute.value)
           }
 
           break
