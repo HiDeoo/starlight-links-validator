@@ -1,5 +1,11 @@
 # starlight-links-validator
 
+## 0.27.2
+
+### Patch Changes
+
+- [#187](https://github.com/HiDeoo/starlight-links-validator/pull/187) [`26e5647`](https://github.com/HiDeoo/starlight-links-validator/commit/26e564732bbc65681af1d0090d548b6f38f49c21) Thanks [@HiDeoo](https://github.com/HiDeoo)! - Fixes link validation in MDX files for HTML links and link components parsed as JSX text elements, e.g. an `<a>` element used within a paragraph.
+
 ## 0.27.1
 
 ### Patch Changes
