@@ -1,11 +1,14 @@
 import type { Element } from 'hast'
-import type { MdxJsxFlowElementHast } from 'mdast-util-mdx-jsx'
+import type { MdxJsxFlowElementHast, MdxJsxTextElementHast } from 'mdast-util-mdx-jsx'
 import type { Raw } from 'mdast-util-to-hast'
 
 import { getFrontmatterPosition } from './frontmatter'
 import { readPreamble } from './preamble'
 
-export function getNodeReference(node: Element | MdxJsxFlowElementHast | Raw, nestedNode?: Element): BodyReference {
+export function getNodeReference(
+  node: Element | MdxJsxFlowElementHast | MdxJsxTextElementHast | Raw,
+  nestedNode?: Element,
+): BodyReference {
   return {
     location: 'body',
     position: node.position
