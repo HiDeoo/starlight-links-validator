@@ -17,7 +17,7 @@
     "lint": "eslint . --cache --max-warnings=0"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/markdown-satteri": "^0.5.0",
     "github-slugger": "^2.0.0",
     "hast-util-from-html": "^2.0.3",
     "is-absolute-url": "^5.0.0",
@@ -30,7 +30,7 @@
     "yaml": "^2.8.3"
   },
   "devDependencies": {
-    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/markdown-remark": "^7.4.0",
     "@types/hast": "^3.0.4",
     "@types/node": "^22.19.15",
     "@types/picomatch": "^4.0.3",
