@@ -121,6 +121,15 @@ export const StarlightLinksValidatorOptionsSchema = z
          * @default false
          */
         json: z.boolean().default(false),
+        /**
+         * Defines whether the Markdown reporter is enabled.
+         *
+         * When enabled, validation errors are written to the `.starlight-links-validator/errors.md` file, which is only
+         * created when validation errors are found.
+         *
+         * @default false
+         */
+        markdown: z.boolean().default(false),
       })
       .prefault({}),
     /**

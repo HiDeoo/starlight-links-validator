@@ -23,6 +23,7 @@ import { runReporters } from './reporters'
 import { cliReporter, logStep } from './reporters/cli'
 import { gitHubActionsReporter } from './reporters/github-actions'
 import { jsonReporter } from './reporters/json'
+import { markdownReporter } from './reporters/markdown'
 
 export type { StarlightLinksValidatorOptions } from './libs/config'
 
@@ -117,7 +118,7 @@ export default function starlightLinksValidatorPlugin(
                 }
               }
 
-              await runReporters([cliReporter, gitHubActionsReporter, jsonReporter], report, {
+              await runReporters([cliReporter, gitHubActionsReporter, jsonReporter, markdownReporter], report, {
                 astroConfig,
                 logger,
                 options,
