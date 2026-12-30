@@ -323,8 +323,8 @@ export default defineConfig({
 
 ### `reporters`
 
-**Type:** `{ githubActions: boolean, json: boolean }`  
-**Default:** `{ githubActions: true, json: false }`
+**Type:** `{ githubActions: boolean, json: boolean, markdown: boolean }`  
+**Default:** `{ githubActions: true, json: false, markdown: false }`
 
 Configures additional reporters for the plugin.
 
@@ -429,3 +429,42 @@ The object contains the following properties:
   - `position`: Source position of the link as an object with `line` and `column`, or `null` when unavailable.
   - `message`: Description of the validation error.
   - `documentationUrl`: URL to the plugin documentation for the reported validation error.
+
+#### `markdown`
+
+**Type:** `boolean`  
+**Default:** `false`
+
+Defines whether the Markdown reporter is enabled.
+
+When enabled, validation errors are written to the `.starlight-links-validator/errors.md` file, which is only created when validation errors are found.
+
+```js {7}
+export default defineConfig({
+  integrations: [
+    starlight({
+      plugins: [
+        starlightLinksValidator({
+          reporters: {
+            markdown: true,
+          },
+        }),
+      ],
+    }),
+  ],
+})
+```
+
+The output file contains a Markdown report similar to the following:
+
+```md title=".starlight-links-validator/errors.md"
+## Starlight Links Validator
+
+❌ **Link validation failed.**
+
+Found **1** invalid link in **1** file.
+
+| File      | Link        | Position | Error                                                                             |
+| --------- | ----------- | :------: | --------------------------------------------------------------------------------- |
+| `test.md` | `/unknown/` |  `5:3`   | [invalid link](https://starlight-links-validator.vercel.app/errors/invalid-link/) |
+```

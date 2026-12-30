@@ -1,27 +1,16 @@
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-
 import type { Position } from '../libs/position'
-import type { Reporter, ValidationReport } from '../reporters'
+import type { ValidationReport } from '../reporters'
 
-export const jsonReporter: Reporter = {
+import { createFileReporter } from './file'
+
+export const jsonReporter = createFileReporter({
+  fileName: 'errors.json',
   name: 'JSON',
-  report(report, { astroConfig: { root }, logger, options }) {
-    const reportDirUrl = new URL('.starlight-links-validator/', root)
-    const reportFileUrl = new URL('errors.json', reportDirUrl)
+  option: 'json',
+  render: (report) => JSON.stringify(renderJsonReport(report), null, 2),
+})
 
-    rmSync(reportFileUrl, { force: true })
-
-    if (!options.reporters.json || !report.hasErrors) return
-
-    mkdirSync(reportDirUrl, { recursive: true })
-    writeFileSync(reportFileUrl, JSON.stringify(renderJsonReport(report), null, 2), 'utf8')
-
-    logger.info(`Links validation report written to ${fileURLToPath(reportFileUrl)}`)
-  },
-}
-
-function renderJsonReport(report: ValidationReport): JsonReport {
+export function renderJsonReport(report: ValidationReport): JsonReport {
   return {
     errorCount: report.errorCount,
     errorFileCount: report.files.length,
