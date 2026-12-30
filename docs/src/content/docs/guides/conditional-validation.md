@@ -4,11 +4,11 @@ description: Learn how to run the Starlight Links Validator plugin conditionally
 ---
 
 When using the Starlight Links Validator plugin with the [Content Layer API](https://docs.astro.build/en/guides/content-collections), the plugin will automatically invalidate the content layer cache so that all links can be properly validated.
-To avoid unnecessary cache invalidation, it is recommended to conditionally use the plugin only when necessary.
+To avoid unnecessary cache invalidation, it is recommended to conditionally use the [plugin](/getting-started) only when necessary.
 
 ## Run the plugin conditionally
 
-By default, when adding the plugin to your Starlight configuration in the [`plugins`](https://starlight.astro.build/reference/configuration/#plugins) array, the plugin will run for every build.
+By default, when adding the plugin to your Starlight configuration in the [`plugins`](http://localhost:4321/configuration/) array, the plugin will run for every build.
 
 Instead of running the plugin for every build, you can conditionally use the plugin based on an environment variable.
 In the following example, the plugin will only run when the `CHECK_LINKS` environment variable is set.
