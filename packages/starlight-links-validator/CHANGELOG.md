@@ -1,5 +1,13 @@
 # starlight-links-validator
 
+## 0.28.0
+
+### Minor Changes
+
+- [#189](https://github.com/HiDeoo/starlight-links-validator/pull/189) [`0c64f63`](https://github.com/HiDeoo/starlight-links-validator/commit/0c64f63a8a5aa1fd4386667d762c4038f7cefdcd) Thanks [@HiDeoo](https://github.com/HiDeoo)! - Adds support for a Markdown reporter.
+
+  When enabled using the `reporters.markdown` option, validation errors are written to the `.starlight-links-validator/errors.md` file, which is only created when validation errors are found.
+
 ## 0.27.2
 
 ### Patch Changes
