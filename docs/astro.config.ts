@@ -20,9 +20,7 @@ export default defineConfig({
         },
         { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Starlight plugin to validate internal links.' } },
       ],
-      plugins: process.env['CHECK_LINKS']
-        ? [starlightLinksValidator({ reporters: { markdown: true }, sameSitePolicy: 'error' })]
-        : [],
+      plugins: process.env['CHECK_LINKS'] ? [starlightLinksValidator({ sameSitePolicy: 'error' })] : [],
       sidebar: [
         {
           label: 'Start Here',

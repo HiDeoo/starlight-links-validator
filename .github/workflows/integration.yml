@@ -54,9 +54,6 @@ jobs:
   links:
     name: Check for broken links
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -69,17 +66,5 @@ jobs:
           cache: true
 
       - name: Check links
-        id: links
         run: pnpm linkcheck
         working-directory: docs
-
-      - name: Publish pull request artifact
-        if: ${{ !cancelled() && steps.links.outputs.link_validation_failed == 'true' }}
-        run: |
-          gh api --method PUT \
-            "repos/$GITHUB_REPOSITORY/pulls/${{ github.event.pull_request.number }}/artifacts/starlight-links-validator" \
-            -f commit_oid="${{ github.event.pull_request.head.sha }}" \
-            -F body=@.starlight-links-validator/errors.md
-        working-directory: docs
-        env:
-          GH_TOKEN: ${{ github.token }}
