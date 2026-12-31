@@ -1,5 +1,11 @@
 # starlight-links-validator
 
+## 0.28.1
+
+### Patch Changes
+
+- [#191](https://github.com/HiDeoo/starlight-links-validator/pull/191) [`f0bc52b`](https://github.com/HiDeoo/starlight-links-validator/commit/f0bc52bbfc6831ee4b6bc70c247a4a1982599a87) Thanks [@ocavue](https://github.com/ocavue)! - Removes `satteri` and `@astrojs/markdown-satteri` dependencies to avoid potential duplicate installations.
+
 ## 0.28.0
 
 ### Minor Changes
