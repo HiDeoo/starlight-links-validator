@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url'
 
 import type { SatteriAstroData } from '@astrojs/markdown-satteri'
-import { defineHastPlugin, type HastPluginEntry, type MdxJsxFlowElementHast, type MdxJsxTextElementHast } from 'satteri'
+import type { HastPluginDefinition, HastPluginEntry, MdxJsxFlowElementHast, MdxJsxTextElementHast } from 'satteri'
 
 import type { ValidationConfig } from './config'
 import { getLinkToValidate, type Link } from './link'
@@ -47,7 +47,7 @@ export function createSatteriStarlightLinksValidator(config: ValidationConfig): 
       })
     }
 
-    return defineHastPlugin({
+    return {
       name: 'starlight-links-validator',
       options: { position: true },
       before(_root, ctx) {
@@ -84,7 +84,7 @@ export function createSatteriStarlightLinksValidator(config: ValidationConfig): 
           links.push(...headingsAndLinks.links)
         })
       },
-    })
+    } satisfies HastPluginDefinition
   }
 }
 
